@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JsonVault — 100% Offline JSON Viewer, Diff &amp; JSON to Excel (.xlsx), TypeScript &amp; SQL</title>
+  <meta name="description" content="Format, validate, inspect, diff JSON &amp; convert nested JSON to multi-sheet styled Excel (.xlsx), CSV, TypeScript &amp; SQL 100% offline inside your browser." />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #070d19; color: #e2e8f0; line-height: 1.6; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid #1e293b; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #f8fafc; font-weight: 800; font-size: 19px; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: #94a3b8; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: #6ee7b7; }
+    .hero { text-align: center; padding: 64px 0 40px; }
+    .pill { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; font-size: 12.5px; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; margin: 0 auto 16px; max-width: 820px; color: #f8fafc; letter-spacing: -0.02em; }
+    .sub { font-size: 18px; color: #94a3b8; max-width: 680px; margin: 0 auto 28px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 15px; }
+    .btn-primary { background: linear-gradient(135deg, #10b981, #06b6d4); color: #022c22; }
+    .btn-secondary { background: #131c31; border: 1px solid #334155; color: #f8fafc; }
+    .btn-secondary:hover { border-color: #10b981; color: #6ee7b7; }
+    .hero-img { width: 100%; border-radius: 16px; border: 1px solid #1e293b; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+    .section { padding: 60px 0; }
+    .section h2 { text-align: center; font-size: 30px; color: #f8fafc; margin-bottom: 34px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card { background: #0d1526; border: 1px solid #1e293b; border-radius: 14px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; color: #6ee7b7; font-size: 17px; }
+    .card p { margin: 0; color: #94a3b8; font-size: 14.5px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 820px; margin: 0 auto; }
+    .price-card { background: #0d1526; border: 1px solid #1e293b; border-radius: 16px; padding: 28px; }
+    .price-card.pro { background: #062e27; border: 2px solid #10b981; }
+    .price { font-size: 38px; font-weight: 800; color: #f8fafc; margin: 10px 0 4px; }
+    .price-sub { color: #94a3b8; font-size: 13.5px; margin-bottom: 18px; }
+    ul.checks { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-direction: column; gap: 9px; font-size: 14.5px; }
+    ul.checks li::before { content: "✓ "; color: #10b981; font-weight: 800; }
+    footer { border-top: 1px solid #1e293b; padding: 28px 0; text-align: center; color: #64748b; font-size: 13.5px; }
+    footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="./">
+        <img src="assets/icon128.png" alt="JsonVault icon" />
+        <span>JsonVault</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">100% Offline • Zero Cloud Uploads • Zero Subscriptions</div>
+      <h1>Inspect, Diff &amp; Convert Nested JSON to Excel, TypeScript &amp; SQL — Offline</h1>
+      <p class="sub">Stop pasting confidential API responses into ad-heavy online formatters. JsonVault runs 100% locally inside your browser with zero tracking.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="proCheckoutHero" href="https://buy.polar.sh/polar_cl_ojbw5gaOVGG0LL5YGOL34zcbyqr5zSX8tEvjO3sFVfP" target="_blank" rel="noopener noreferrer">Get JsonVault Pro — $12.99 Lifetime</a>
+        <a class="btn btn-secondary" href="#features">Explore Features</a>
+      </div>
+      <img class="hero-img" src="assets/hero.png" alt="JsonVault Workbench — Format, Tree, Diff and Excel/TS/SQL Export" />
+    </section>
+
+    <section id="features" class="section">
+      <h2>Built for Developers &amp; Data Analysts</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Format, Minify &amp; NDJSON Support</h3>
+          <p>Instant 2/4-space formatting, key sorting, minification, and exact line/column error diagnostics for both JSON and NDJSON (JSON Lines).</p>
+        </div>
+        <div class="card">
+          <h3>Interactive Tree &amp; $.JSONPath</h3>
+          <p>Filter deeply nested payloads by key, value, or path, expand/collapse subtrees, and copy exact <code>$.orders[0].customer.email</code> paths in 1 click.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Sheet Styled Excel (.xlsx)</h3>
+          <p>Automatically flattens nested objects, splits child object arrays into relational sheets, and adds a Schema &amp; Summary tab with frozen headers &amp; AutoFilter.</p>
+        </div>
+        <div class="card">
+          <h3>Semantic JSON Diff</h3>
+          <p>Compare JSON A vs B ignoring key order. Spot Added, Removed, and Changed JSONPaths instantly and export Markdown or JSON diff reports.</p>
+        </div>
+        <div class="card">
+          <h3>TypeScript Interface Generator</h3>
+          <p>Infer clean, idiomatic PascalCase TypeScript interfaces with nested sub-types, union types, and automatic optional <code>?</code> detection.</p>
+        </div>
+        <div class="card">
+          <h3>SQL DDL + INSERT Scripts</h3>
+          <p>Generate ready-to-run <code>CREATE TABLE</code> and <code>INSERT INTO</code> scripts for PostgreSQL, MySQL, and SQLite with accurate type inference.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>Simple, Honest One-Time Pricing</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free Forever</h3>
+          <div class="price">$0</div>
+          <div class="price-sub">No account • No ads • Unlimited local use</div>
+          <ul class="checks">
+            <li>Format (2sp/4sp), Minify &amp; Sort Keys</li>
+            <li>JSON &amp; NDJSON Line/Col Validator</li>
+            <li>Interactive Tree Inspector &amp; $.path Copy</li>
+            <li>Flattened CSV Export (Formula-Safe)</li>
+            <li>100% Offline • Minimal <code>storage</code> Permission</li>
+          </ul>
+        </div>
+
+        <div class="price-card pro">
+          <h3>JsonVault Pro</h3>
+          <div class="price">$12.99</div>
+          <div class="price-sub">One-time payment • Lifetime license • Up to 5 devices</div>
+          <ul class="checks">
+            <li>Everything in Free Forever</li>
+            <li>Multi-Sheet Styled Excel (<code>.xlsx</code>) + Child Sheets + Schema</li>
+            <li>Semantic JSON Diff + Markdown &amp; JSON Diff Reports</li>
+            <li>TypeScript Interface Generator (<code>.ts</code>)</li>
+            <li>SQL DDL + INSERT Generator (Postgres / MySQL / SQLite)</li>
+          </ul>
+          <a class="btn btn-primary" id="proCheckoutCard" href="https://buy.polar.sh/polar_cl_ojbw5gaOVGG0LL5YGOL34zcbyqr5zSX8tEvjO3sFVfP" target="_blank" rel="noopener noreferrer" style="width:100%;justify-content:center;">Buy Lifetime License — $12.99</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 ErAI Studio • Built for Privacy-First Workflows</p>
+      <p>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:eray.tufekci@hotmail.com">Support</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
